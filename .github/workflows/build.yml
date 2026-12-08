@@ -1,0 +1,18 @@
+name: Build Android APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Queue EAS build
+        working-directory: sms-forwarder
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npm install
+          npx eas-cli@latest init --non-interactive --force
+          npx eas-cli@latest build --profile development --platform android --non-interactive --no-wait
